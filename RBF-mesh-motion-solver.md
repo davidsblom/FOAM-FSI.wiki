@@ -46,5 +46,27 @@ In order to reuse the radial basis function mesh motion solver, a couple lines o
 ### Include the header file
 The inclusion of the header file is a straightforward step. Include `#include "RBFMeshMotionSolver.H"` before the main method of your solver.
 
-### Set the motion via `setMotion()`
-The mesh motion solver assumes that the motion of the moving patches is defined in the face centers, and not in the vertices. This is also checked and enforced in the implementation of the `setMotion()` method.
+### Set the motion
+The mesh motion solver assumes that the motion of the moving patches is defined in the face centers, and not in the vertices. This is also checked and enforced in the implementation of the `setMotion()` method. Here is the method declaration:
+
+```
+void setMotion( const Field<vectorField> & motion );
+```
+
+So the method expects a list of vectorFields. The length of the list is the total number of patches in the complete domain as defined by `blockMeshDict`. The list is ordered by the patch id's as set by OpenFOAM. An empty vectorField can be given for non-moving patches. The length of the vectorField for the moving patches is the ordering of the local patch boundary field. 
+
+An example of the inclusion of the `setMotion` call in the solver is:
+
+```
+RBFMeshMotionSolver & motionSolver =
+    const_cast<RBFMeshMotionSolver &>
+    (
+    mesh.lookupObject<RBFMeshMotionSolver>( "dynamicMeshDict" )
+    );
+
+  Field<vectorField> patches( mesh.boundaryMesh().size(), vectorField( 0 ) );
+  patches[fluidPatchID] = motion;
+  motionSolver.setMotion( patches );
+
+  mesh.update();
+```
