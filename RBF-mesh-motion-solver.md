@@ -36,3 +36,12 @@ The sub-dictionary interpolation is used to select the radial basis function. Se
 * WendlandC2: Wendland's C2 compactly supported radial basis function.
 * WendlandC4: Wendland's C4 compactly supported radial basis function.
 * WendlandC6: Wendland's C6 compactly supported radial basis function.
+
+# Reuse the motion solver
+
+In order to reuse the radial basis function mesh motion solver, a couple lines of code should be added to your solver. Including of the motion solver consists of the following steps:
+* Include the header file `RBFMeshMotionSolver.H`
+* Set the motion via the `setMotion()` method of the RBFMeshMotionSolver class. 
+
+## Include the header file
+The inclusion of the header file is a straightforward step. Include `#include "RBFMeshMotionSolver.H"` before the main method of your solver.
