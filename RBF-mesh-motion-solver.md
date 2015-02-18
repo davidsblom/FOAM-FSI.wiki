@@ -57,7 +57,7 @@ So the method expects a list of vectorFields. The length of the list is the tota
 
 An example of the inclusion of the `setMotion` call in the solver is:
 
-```
+``` c++
 RBFMeshMotionSolver & motionSolver =
     const_cast<RBFMeshMotionSolver &>
     (
