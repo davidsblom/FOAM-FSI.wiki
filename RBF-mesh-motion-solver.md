@@ -41,7 +41,8 @@ The sub-dictionary interpolation is used to select the radial basis function. Se
 
 In order to reuse the radial basis function mesh motion solver, a couple lines of code should be added to your solver. Including of the motion solver consists of the following steps:
 * Include the header file `RBFMeshMotionSolver.H`
-* Set the motion via the `setMotion()` method of the RBFMeshMotionSolver class. 
+* Set the motion via the `setMotion()` method of the RBFMeshMotionSolver class.
+* Include the path to the header files and link to the shared RBFMeshMotionSolver library.
 
 ### Include the header file
 The inclusion of the header file is a straightforward step. Include `#include "RBFMeshMotionSolver.H"` before the main method of your solver.
@@ -70,3 +71,8 @@ motionSolver.setMotion( patches );
 
 mesh.update();
 ```
+
+### Linking
+
+Add the path to the `src/RBFMeshMotionSolver/lnInclude/` folder to EXE_INC, and link to the lRBFMeshMotionSolver shared library. An example is given in:
+https://github.com/davidsblom/FOAM-FSI/blob/master/applications/solvers/fsi/fsiFoam/Make/options
