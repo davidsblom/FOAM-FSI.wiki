@@ -3,23 +3,23 @@
 The page https://github.com/davidsblom/FOAM-FSI/blob/master/run/3dTube/fluid/constant/dynamicMeshDict shows an example of the configuration file for the mesh motion solver. A distinction is made between moving patches, and static patches. In general, the static patches consist of the outer boundaries of the domain and possibly also other patches of the grid.
 
 ```
-  dynamicFvMesh dynamicMotionSolverFvMesh;
-  solver RBFMeshMotionSolver;
-  movingPatches ( wall );
-  staticPatches ( outlet inlet );
+dynamicFvMesh dynamicMotionSolverFvMesh;
+solver RBFMeshMotionSolver;
+movingPatches ( wall );
+staticPatches ( outlet inlet );
+
+coarsening
+{
+  enabled true;
+  tol 1.0e-6;
+  minPoints 10;
+  maxPoints 2000;
+}
   
-  coarsening
-  {
-    enabled true;
-    tol 1.0e-6;
-    minPoints 10;
-    maxPoints 2000;
-  }
-  
-  interpolation
-  {
-    function TPS;
-  }
+interpolation
+{
+  function TPS;
+}
 ```
 
 ### Coarsening based on the greedy algorithm
@@ -59,14 +59,14 @@ An example of the inclusion of the `setMotion` call in the solver is:
 
 ``` c++
 RBFMeshMotionSolver & motionSolver =
-    const_cast<RBFMeshMotionSolver &>
-    (
-    mesh.lookupObject<RBFMeshMotionSolver>( "dynamicMeshDict" )
-    );
+  const_cast<RBFMeshMotionSolver &>
+  (
+  mesh.lookupObject<RBFMeshMotionSolver>( "dynamicMeshDict" )
+  );
 
-  Field<vectorField> patches( mesh.boundaryMesh().size(), vectorField( 0 ) );
-  patches[fluidPatchID] = motion;
-  motionSolver.setMotion( patches );
+Field<vectorField> patches( mesh.boundaryMesh().size(), vectorField( 0 ) );
+patches[fluidPatchID] = motion;
+motionSolver.setMotion( patches );
 
-  mesh.update();
+mesh.update();
 ```
