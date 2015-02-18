@@ -66,7 +66,7 @@ RBFMeshMotionSolver & motionSolver =
   );
 
 Field<vectorField> patches( mesh.boundaryMesh().size(), vectorField( 0 ) );
-patches[fluidPatchID] = motion;
+patches[movingPatchId] = motion;
 motionSolver.setMotion( patches );
 
 mesh.update();
