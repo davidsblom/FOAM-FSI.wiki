@@ -2,28 +2,25 @@
 
 The page https://github.com/davidsblom/FOAM-FSI/blob/master/run/3dTube/fluid/constant/dynamicMeshDict shows an example of the configuration file for the mesh motion solver. A distinction is made between moving patches, and static patches. In general, the static patches consist of the outer boundaries of the domain and possibly also other patches of the grid.
 
-``
-dynamicFvMesh dynamicMotionSolverFvMesh;
-
-solver RBFMeshMotionSolver;
-
-movingPatches ( wall );
-
-staticPatches ( outlet inlet );
-
-coarsening
-{
-  enabled true;
-  tol 1.0e-6;
-  minPoints 10;
-  maxPoints 2000;
-}
-
-interpolation
-{
-  function TPS;
-}
-``
+`
+  dynamicFvMesh dynamicMotionSolverFvMesh;
+  solver RBFMeshMotionSolver;
+  movingPatches ( wall );
+  staticPatches ( outlet inlet );
+  
+  coarsening
+  {
+    enabled true;
+    tol 1.0e-6;
+    minPoints 10;
+    maxPoints 2000;
+  }
+  
+  interpolation
+  {
+    function TPS;
+  }
+`
 
 ## Coarsening based on the greedy algorithm
 
