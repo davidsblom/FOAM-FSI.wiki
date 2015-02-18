@@ -36,6 +36,3 @@ The sub-dictionary interpolation is used to select the radial basis function. Se
 * WendlandC2: Wendland's C2 compactly supported radial basis function.
 * WendlandC4: Wendland's C4 compactly supported radial basis function.
 * WendlandC6: Wendland's C6 compactly supported radial basis function.
-
-# Reuse the RBF mesh motion in a different solver
-
