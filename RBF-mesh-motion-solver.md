@@ -31,6 +31,7 @@ A coarsening sub-dictionary configuration is available which can be enabled or d
 The algorithm can be configured with a minimum and maximum number of points. A maximum number of points can be set such that the memory usage of the mesh motion solver does not exceed the amount of available RAM.
 
 In case "livePointSelection" is set to true, the greedy algorithms selects the points based on the actual imposed displacement. A reselection of the control points occurs in case the error is larger than "tolLivePointSelection". Generally, reselection of the control points is only occasionally and not at every time step or iteration.
+
 In case "livePointSelection" is set to false, a unit displacement strategy is applied, and the control points are selected once for the complete simulation.
 
 ### Interpolation
