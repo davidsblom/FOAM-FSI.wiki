@@ -81,5 +81,5 @@ mesh.update();
 
 ### Linking
 
-Add the path to the `src/RBFMeshMotionSolver/lnInclude/` folder to EXE_INC, and link to the lRBFMeshMotionSolver shared library. An example is given in:
+Add the path to the `src/RBFMeshMotionSolver/lnInclude/` folder to EXE_INC, the path to `src/thirdParty/eigen` and link to the lRBFMeshMotionSolver shared library. An example is given in:
 https://github.com/davidsblom/FOAM-FSI/blob/master/applications/solvers/fsi/fsiFoam/Make/options
