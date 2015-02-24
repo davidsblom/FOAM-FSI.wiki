@@ -26,7 +26,7 @@ interpolation
 
 ### Coarsening based on the greedy algorithm
 
-A coarsening sub-dictionary configuration is available which can be enabled or disabled with the "enabled" parameter. The coarsening of the control points for the radial basis function interpolation is based on a unit displacement of the moving and static patches, or on the actual imposed displacement. The points with the largest error are selected. The error is simply the difference between the interpolated value and the unit displacement of the control points.
+A coarsening sub-dictionary configuration is available which can be enabled or disabled with the "enabled" parameter. The coarsening of the control points for the radial basis function interpolation is based on a unit displacement of the moving and static patches, or on the actual imposed displacement. The points with the largest error are selected. The error is simply the difference between the interpolated value and the imposed  or unit displacement of the control points.
 
 The algorithm can be configured with a minimum and maximum number of points. A maximum number of points can be set such that the memory usage of the mesh motion solver does not exceed the amount of available RAM.
 
