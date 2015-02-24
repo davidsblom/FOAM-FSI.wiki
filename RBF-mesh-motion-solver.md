@@ -14,6 +14,8 @@ coarsening
   tol 1.0e-6;
   minPoints 10;
   maxPoints 2000;
+  livePointSelection true;
+  tolLivePointSelection 1.0e-5;
 }
   
 interpolation
@@ -24,9 +26,12 @@ interpolation
 
 ### Coarsening based on the greedy algorithm
 
-A coarsening sub-dictionary configuration is available which can be enabled or disabled with the "enabled" parameter. The coarsening of the control points for the radial basis function interpolation is based on a unit displacement of the moving and static patches. The points with the largest error are selected. The error is simply the difference between the interpolated value and the unit displacement of the control points.
+A coarsening sub-dictionary configuration is available which can be enabled or disabled with the "enabled" parameter. The coarsening of the control points for the radial basis function interpolation is based on a unit displacement of the moving and static patches, or on the actual imposed displacement. The points with the largest error are selected. The error is simply the difference between the interpolated value and the unit displacement of the control points.
 
 The algorithm can be configured with a minimum and maximum number of points. A maximum number of points can be set such that the memory usage of the mesh motion solver does not exceed the amount of available RAM.
+
+In case "livePointSelection" is set to true, the greedy algorithms selects the points based on the actual imposed displacement. A reselection of the control points occurs in case the error is larger than "tolLivePointSelection". Generally, reselection of the control points is only occasionally and not at every time step or iteration.
+In case "livePointSelection" is set to false, a unit displacement strategy is applied, and the control points are selected once for the complete simulation.
 
 ### Interpolation
 
@@ -54,7 +59,8 @@ The mesh motion solver assumes that the motion of the moving patches is defined 
 void setMotion( const Field<vectorField> & motion );
 ```
 
-So the method expects a list of vectorFields. The length of the list is the total number of patches in the complete domain as defined by `blockMeshDict`. The list is ordered by the patch id's as set by OpenFOAM. An empty vectorField can be given for non-moving patches. The length of the vectorField for the moving patches is the ordering of the local patch boundary field. 
+The motion is defined as the change of the displacement with respect to the previous FSI iteration or time step.
+Also, the method expects a list of vectorFields. The length of the list is the total number of patches in the complete domain as defined by `blockMeshDict`. The list is ordered by the patch id's as set by OpenFOAM. An empty vectorField can be given for non-moving patches. The length of the vectorField for the moving patches is the ordering of the local patch boundary field.
 
 An example of the inclusion of the `setMotion` call in the solver is:
 
