@@ -48,6 +48,7 @@ In order to reuse the radial basis function mesh motion solver, a couple lines o
 * Include the header file `RBFMeshMotionSolver.H`
 * Set the motion via the `setMotion()` method of the RBFMeshMotionSolver class.
 * Include the path to the header files and link to the shared RBFMeshMotionSolver library.
+* Include the path to the header files of the C++ Eigen library, which is located in src/thirdParty/eigen.
 
 ### Include the header file
 The inclusion of the header file is a straightforward step. Include `#include "RBFMeshMotionSolver.H"` before the main method of your solver.
