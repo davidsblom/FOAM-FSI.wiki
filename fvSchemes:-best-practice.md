@@ -61,7 +61,7 @@ fluxRequired
 ```
 
 ===============================================================
-Schemes for bad mesh. Good mesh: max non-orthogonality = 89
+Schemes for bad mesh. Bad mesh: max non-orthogonality = 70-89
 
 ```
 /*--------------------------------*- C++ -*----------------------------------*\
